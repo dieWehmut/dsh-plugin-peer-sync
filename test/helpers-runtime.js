@@ -63,7 +63,7 @@ export async function runCli(fixture, args = []) {
     const data = JSON.parse(await previousConfig)
     data.lockFile = path.join(fixture.root, 'apply.lock')
     await fs.writeFile(path.join(fixture.root, 'config.json'), JSON.stringify(data, null, 2))
-    const { main } = await import('../bin/dsh-plugin-sync.js')
+    const { main } = await import('../bin/dsh-plugin-peer-sync.js')
     const code = await main(['--config', path.join(fixture.root, 'config.json'), ...args], {
       stdout: { write(chunk) { stdout += chunk } },
       stderr: { write(chunk) { stderr += chunk } },

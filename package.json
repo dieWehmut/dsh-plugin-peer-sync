@@ -1,10 +1,10 @@
 {
-  "name": "dsh-plugin-sync",
+  "name": "dsh-plugin-peer-sync",
   "version": "0.1.0",
   "description": "Read-only by default plugin synchronization for DSH profiles across nodes.",
   "type": "module",
   "bin": {
-    "dsh-plugin-sync": "./bin/dsh-plugin-sync.js"
+    "dsh-plugin-peer-sync": "./bin/dsh-plugin-peer-sync.js"
   },
   "exports": "./src/index.js",
   "engines": {
@@ -13,7 +13,7 @@
   "scripts": {
     "test": "node --test",
     "test:coverage": "node --test --experimental-test-coverage",
-    "check": "node --check src/*.js && node --check bin/dsh-plugin-sync.js"
+    "check": "node --check src/*.js && node --check bin/dsh-plugin-peer-sync.js"
   },
   "keywords": [
     "dsh",
@@ -25,11 +25,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dieWehmut/dsh-plugin-sync.git"
+    "url": "git+https://github.com/dieWehmut/dsh-plugin-peer-sync.git"
   },
-  "homepage": "https://github.com/dieWehmut/dsh-plugin-sync#readme",
+  "homepage": "https://github.com/dieWehmut/dsh-plugin-peer-sync#readme",
   "bugs": {
-    "url": "https://github.com/dieWehmut/dsh-plugin-sync/issues"
+    "url": "https://github.com/dieWehmut/dsh-plugin-peer-sync/issues"
   },
   "files": [
     "bin",

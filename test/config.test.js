@@ -4,7 +4,7 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { normalizeConfig, loadConfig } from '../src/config.js'
-import { parseArgs } from '../bin/dsh-plugin-sync.js'
+import { parseArgs } from '../bin/dsh-plugin-peer-sync.js'
 
 test('nodes accepts any count >= 2 without a topology-specific source', () => {
   const config = normalizeConfig({ nodes: [{ name: 'a', ssh: 'a' }, { name: 'b', ssh: 'b' }, { name: 'c', ssh: 'c' }, { name: 'd', ssh: 'd' }] })

@@ -4,10 +4,10 @@ import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 
 export const nodeBinary = process.env.DSH_TEST_NODE || '/opt/dsh/node/bin/node'
-export const cli = fileURLToPath(new URL('../bin/dsh-plugin-sync.js', import.meta.url))
+export const cli = fileURLToPath(new URL('../bin/dsh-plugin-peer-sync.js', import.meta.url))
 
 export async function fixture(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-sync-test-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-peer-sync-test-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const home = path.join(root, 'home')
   const bin = path.join(root, 'bin')

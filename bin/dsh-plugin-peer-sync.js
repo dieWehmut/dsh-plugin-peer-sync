@@ -2,13 +2,13 @@
 import { Executor, exitCode, loadConfig, mergeCliOptions, synchronize, textReport } from '../src/index.js'
 import { UsageError, errorMessage } from '../src/errors.js'
 
-const HELP = `dsh-plugin-sync 0.1.0 — synchronize DSH plugins between nodes
+const HELP = `dsh-plugin-peer-sync 0.1.0 — synchronize DSH plugins between nodes
 
 Usage:
-  dsh-plugin-sync --config <file> [--check] [--json]
-  dsh-plugin-sync --config <file> --apply [--allow-upgrade] [--uninstall extra]
-  dsh-plugin-sync [--peer <ssh-destination>] [--profile <name>] [--json]
-  dsh-plugin-sync --help
+  dsh-plugin-peer-sync --config <file> [--check] [--json]
+  dsh-plugin-peer-sync --config <file> --apply [--allow-upgrade] [--uninstall extra]
+  dsh-plugin-peer-sync [--peer <ssh-destination>] [--profile <name>] [--json]
+  dsh-plugin-peer-sync --help
 
 Options:
   -c, --config <file>       JSON configuration (default: ./dsh-plugin-sync.json)
@@ -71,8 +71,8 @@ export async function main(argv = process.argv.slice(2), dependencies = {}) {
     output.write(options.json ? JSON.stringify(report, null, 2) + '\n' : textReport(report) + '\n')
     return exitCode(report)
   } catch (error) {
-    if (!(error instanceof UsageError)) errors.write('dsh-plugin-sync: ' + errorMessage(error) + '\n')
-    else errors.write('dsh-plugin-sync: ' + error.message + '\n')
+    if (!(error instanceof UsageError)) errors.write('dsh-plugin-peer-sync: ' + errorMessage(error) + '\n')
+    else errors.write('dsh-plugin-peer-sync: ' + error.message + '\n')
     return 2
   }
 }

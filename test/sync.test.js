@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { normalizeConfig, synchronize } from '../src/index.js'
 import { normalizeEntries } from '../src/market.js'
-import { main } from '../bin/dsh-plugin-sync.js'
+import { main } from '../bin/dsh-plugin-peer-sync.js'
 import { Executor, runCommand } from '../src/executor.js'
 import { acquireLock } from '../src/lock.js'
 import { fixture } from './helpers.js'
@@ -98,7 +98,7 @@ test('inspection rejection becomes a node failure and other nodes still get a se
 })
 
 test('a rejected mutation is reported, independent work continues, and the lock is released', async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-sync-rejected-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-peer-sync-rejected-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const lockFile = path.join(root, 'sync.lock')
   const snapshots = new Map([
@@ -170,7 +170,7 @@ setInterval(() => {}, 1000)
 })
 
 test('a failed node is isolated, mutation failures are retained, and the lock is released', async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-sync-lock-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-peer-sync-lock-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const lockFile = path.join(root, 'sync.lock')
   process.env.DSH_PLUGIN_SYNC_LOCK = lockFile
@@ -192,7 +192,7 @@ test('a failed node is isolated, mutation failures are retained, and the lock is
 })
 
 test('apply without planned changes does not contend for the lock', async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-sync-conflict-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-peer-sync-conflict-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const lockFile = path.join(root, 'sync.lock')
   process.env.DSH_PLUGIN_SYNC_LOCK = lockFile
@@ -241,7 +241,7 @@ test('legacy peer CLI and pending check exit code stay compatible', async () => 
 })
 
 test('lock contention fails before writes and releases normally', async t => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-sync-contention-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-plugin-peer-sync-contention-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const filename = path.join(root, 'apply.lock')
   const release = await acquireLock(filename)

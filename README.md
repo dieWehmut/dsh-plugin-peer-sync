@@ -1,4 +1,4 @@
-# dsh-plugin-sync
+# dsh-plugin-peer-sync
 
 Offline-first planning and explicit, additive synchronization of DSH plugin profiles across two or more nodes. It does not deploy DSH, restart hosts, create missing profiles, or contact a default peer.
 
@@ -36,16 +36,16 @@ The legacy configuration remains supported:
 
 ```sh
 # Read-only plan; exit 1 when changes are pending.
-dsh-plugin-sync --config dsh-plugin-sync.json --json
+dsh-plugin-peer-sync --config dsh-plugin-sync.json --json
 
 # Apply non-conflicting planned actions.
-dsh-plugin-sync --config dsh-plugin-sync.json --apply
+dsh-plugin-peer-sync --config dsh-plugin-sync.json --apply
 
 # Select a release candidate explicitly and remove only plugins absent from all sources.
-dsh-plugin-sync --config dsh-plugin-sync.json --apply --allow-upgrade --uninstall extra
+dsh-plugin-peer-sync --config dsh-plugin-sync.json --apply --allow-upgrade --uninstall extra
 
 # Legacy two-node compatibility.
-dsh-plugin-sync --peer user@peer.example --profile web --check
+dsh-plugin-peer-sync --peer user@peer.example --profile web --check
 ```
 
 `--check` is the default and always wins over `--apply` when it appears later. Check mode performs no mutations. Apply mode uses a local exclusive lock and continues independent actions when another node or dependency fails.

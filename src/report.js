@@ -11,7 +11,7 @@ export function makeReport(config, plan, mode) {
 }
 
 export function textReport(report) {
-  const lines = ['dsh-plugin-sync ' + report.mode + ' (' + (report.readOnly ? 'read-only' : 'write enabled') + ')']
+  const lines = ['dsh-plugin-peer-sync ' + report.mode + ' (' + (report.readOnly ? 'read-only' : 'write enabled') + ')']
   for (const node of report.nodes) {
     lines.push('\n[' + node.node + '] ' + node.status + (node.error ? ': ' + node.error : ''))
     for (const item of node.results || []) lines.push('  ' + item.status.padEnd(9) + ' ' + item.profile + ' ' + item.name + ' ' + item.action + (item.spec ? ' ' + item.spec : '') + (item.reason ? ' — ' + item.reason : '') + (item.error ? ' — ' + item.error : ''))
