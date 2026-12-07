@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "name": "alpha",
+      "ssh": "admin@alpha.example.com",
+      "profiles": [
+        "web"
+      ],
+      "marketOrder": [
+        "alpha",
+        "beta",
+        "gamma"
+      ]
+    },
+    {
+      "name": "beta",
+      "ssh": "admin@beta.example.com",
+      "profiles": [
+        "web"
+      ]
+    },
+    {
+      "name": "gamma",
+      "ssh": "admin@gamma.example.com",
+      "profiles": [
+        "web"
+      ]
+    }
+  ],
+  "allowUpgrade": false,
+  "uninstall": "keep"
+}

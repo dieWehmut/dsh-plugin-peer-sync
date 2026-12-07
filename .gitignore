@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.reference/
+.git-data/
+*.tgz
+.env
+.env.*
+*.log
+.DS_Store
+.npmrc

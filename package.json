@@ -1,0 +1,41 @@
+{
+  "name": "dsh-plugin-sync",
+  "version": "0.1.0",
+  "description": "Read-only by default plugin synchronization for DSH profiles across nodes.",
+  "type": "module",
+  "bin": {
+    "dsh-plugin-sync": "./bin/dsh-plugin-sync.js"
+  },
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "check": "node --check src/*.js && node --check bin/dsh-plugin-sync.js"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugins",
+    "ssh",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dieWehmut/dsh-plugin-sync.git"
+  },
+  "homepage": "https://github.com/dieWehmut/dsh-plugin-sync#readme",
+  "bugs": {
+    "url": "https://github.com/dieWehmut/dsh-plugin-sync/issues"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "config.example.json"
+  ]
+}
